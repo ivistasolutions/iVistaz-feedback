@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Creative Cup Feedback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ED2124;--red-dk:#C4161A;--gold:#D9A53A;--ink:#1F1F1F;--muted:#5F5F5F;--line:#E4E0D8;--bg:#FBF8F3;--card:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+header{background:#fff;border-bottom:3px solid var(--red)}
+header .in{max-width:720px;margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:34px;width:auto;display:block}
+@media (max-width:480px){header .kicker{display:none}}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--red);text-transform:uppercase}
+h1{font-family:Jost,Inter,sans-serif;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(28px,6vw,40px);margin:8px 0 6px;color:var(--red)}
+.intro{color:var(--muted);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.part{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--red);text-transform:uppercase;margin:28px 0 12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+label.f{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input[type=text],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #CFCAC0;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(237,33,36,.25);border-color:var(--red)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;font-size:16px;margin-bottom:12px;padding:0}
+legend .n{color:var(--red);font-weight:700;margin-right:6px}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+@media (max-width:560px){.scale{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale label{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #CFCAC0;border-radius:10px;font-weight:600;cursor:pointer;background:#fff;user-select:none}
+.scale label:hover{border-color:var(--red)}
+.scale input:focus-visible+label{outline:3px solid rgba(237,33,36,.35)}
+.scale input:checked+label{background:var(--red);border-color:var(--red);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px;gap:12px}
+.err{color:var(--red-dk);font-size:13px;font-weight:600;margin-top:8px;display:none}
+.card.invalid{border-color:var(--red)}
+.card.invalid .err{display:block}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;background:var(--red);color:#fff;padding:14px 28px;min-height:48px;cursor:pointer;letter-spacing:.04em}
+button:hover{background:var(--red-dk)}
+button[disabled]{opacity:.6;cursor:wait}
+.submitbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.note{font-size:13px;color:var(--muted)}
+.thanks{display:none;text-align:center;padding:48px 20px}
+.thanks h2{font-family:Jost,Inter,sans-serif;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-size:30px;margin:0 0 8px}
+.demo{background:#FFF4D6;border:1px solid #F1D48A;color:#6A4E00;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:16px;display:none}
+</style>
+</head>
+<body>
+<header><div class="in"><img src="iVistaz_Logo.jpeg" alt="iVistaz Ecom Services"><span class="kicker">AI Creative Cup · 2026</span></div></header>
+<main class="wrap">
+  <div id="demo" class="demo">Demo mode: responses are saved only in this browser. Set <code>ENDPOINT_URL</code> in questions.js to collect real responses.</div>
+  <form id="form" novalidate>
+    <div class="kicker">The iVistaz AI Creative Cup · 2026</div>
+    <h1>Your feedback</h1>
+    <p class="intro">Thank you for taking part. Your honest answers will help us make the next one even better. It takes about 3 minutes.</p>
+
+    <div class="card row2">
+      <div><label class="f" for="name">Name <span class="note">(optional)</span></label><input type="text" id="name" name="name" autocomplete="name"></div>
+      <div><label class="f" for="team">Team <span class="note">(optional)</span></label><select id="team" name="team"><option value="">Prefer not to say</option></select></div>
+    </div>
+
+    <div class="part">Part A · Rate from 0 to 10</div>
+    <div id="scales"></div>
+
+    <div class="part">Part B · In your own words</div>
+    <div id="opens"></div>
+
+    <div class="submitbar">
+      <button type="submit" id="submit">Submit feedback</button>
+      <span class="note" id="status" role="status"></span>
+    </div>
+  </form>
+
+  <section class="thanks card" id="thanks" aria-live="polite">
+    <h2>Thank you</h2>
+    <p>Your feedback has been submitted. Bring the brain, always.</p>
+  </section>
+</main>
+<script src="questions.js"></script>
+<script>
+(function(){
+  const C = window.IVZ_CONFIG;
+  const team = document.getElementById('team');
+  C.TEAMS.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; team.appendChild(o); });
+  if (!C.ENDPOINT_URL) document.getElementById('demo').style.display = 'block';
+
+  const scales = document.getElementById('scales');
+  C.SCALE.forEach((q, i) => {
+    const card = document.createElement('div'); card.className = 'card'; card.dataset.q = q.id;
+    const fs = document.createElement('fieldset');
+    const lg = document.createElement('legend');
+    lg.innerHTML = '<span class="n">' + (i + 1) + '.</span>';
+    lg.appendChild(document.createTextNode(q.text));
+    fs.appendChild(lg);
+    const grid = document.createElement('div'); grid.className = 'scale';
+    for (let v = 0; v <= 10; v++) {
+      const id = q.id + '_' + v;
+      const inp = document.createElement('input'); inp.type = 'radio'; inp.name = q.id; inp.value = v; inp.id = id;
+      const lab = document.createElement('label'); lab.htmlFor = id; lab.textContent = v;
+      lab.setAttribute('aria-label', v + (v === 0 ? ' – ' + q.lo : v === 10 ? ' – ' + q.hi : ''));
+      grid.appendChild(inp); grid.appendChild(lab);
+    }
+    fs.appendChild(grid);
+    const ends = document.createElement('div'); ends.className = 'ends';
+    ends.innerHTML = '<span></span><span></span>';
+    ends.children[0].textContent = '0 = ' + q.lo; ends.children[1].textContent = '10 = ' + q.hi;
+    fs.appendChild(ends);
+    const err = document.createElement('div'); err.className = 'err'; err.textContent = 'Please choose a number.';
+    fs.appendChild(err);
+    card.appendChild(fs); scales.appendChild(card);
+    grid.addEventListener('change', () => card.classList.remove('invalid'));
+  });
+
+  const opens = document.getElementById('opens');
+  C.OPEN.forEach((q, i) => {
+    const card = document.createElement('div'); card.className = 'card';
+    const lab = document.createElement('label'); lab.className = 'f'; lab.htmlFor = q.id;
+    lab.innerHTML = '<span style="color:var(--red);margin-right:6px">' + (C.SCALE.length + i + 1) + '.</span>';
+    lab.appendChild(document.createTextNode(q.text));
+    const ta = document.createElement('textarea'); ta.id = q.id; ta.name = q.id; ta.maxLength = 2000;
+    card.appendChild(lab); card.appendChild(ta); opens.appendChild(card);
+  });
+
+  const form = document.getElementById('form'), btn = document.getElementById('submit'), status = document.getElementById('status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let firstBad = null;
+    const data = { submittedAt: new Date().toISOString(), name: form.name.value.trim(), team: team.value };
+    C.SCALE.forEach(q => {
+      const sel = form.querySelector('input[name="' + q.id + '"]:checked');
+      const card = scales.querySelector('[data-q="' + q.id + '"]');
+      if (!sel) { card.classList.add('invalid'); firstBad = firstBad || card; }
+      else data[q.id] = Number(sel.value);
+    });
+    C.OPEN.forEach(q => data[q.id] = form[q.id].value.trim());
+    if (firstBad) { firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' }); status.textContent = 'Please answer all the 0–10 questions.'; return; }
+
+    btn.disabled = true; status.textContent = 'Submitting…';
+    try {
+      if (C.ENDPOINT_URL) {
+        // text/plain avoids a CORS preflight with Google Apps Script
+        const r = await fetch(C.ENDPOINT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const res = await r.json();
+        if (!res.ok) throw new Error(res.error || 'Not saved');
+      } else {
+        let all = [];
+        try { all = JSON.parse(localStorage.getItem('ivz_feedback_demo') || '[]'); } catch (_) {}
+        all.push(data);
+        try { localStorage.setItem('ivz_feedback_demo', JSON.stringify(all)); } catch (_) {}
+      }
+      form.style.display = 'none';
+      document.getElementById('thanks').style.display = 'block';
+      window.scrollTo({ top: 0 });
+    } catch (err) {
+      btn.disabled = false;
+      status.textContent = 'Something went wrong. Please try again.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
