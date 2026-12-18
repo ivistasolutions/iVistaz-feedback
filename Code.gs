@@ -8,7 +8,7 @@
 
 // ===== SETTINGS =====
 const DOC_ID = '1ZbfHG5nbZcwPj5q6odghF8Wvy26R2i-y0dR6j6vjUB8';   // "iVistaz Feedback" Google Doc
-const DASHBOARD_KEY = 'change-me-ivistaz-2026';                    // password for the dashboard – change this!
+const DASHBOARD_KEY = 'ivistaz-2026';                    // password for the dashboard – change this!
 const COLUMNS = ['submittedAt','name','team','q1','q2','q3','q4','q5','q6','q7','q8','q9'];
 const HEADINGS = ['Submitted at','Name','Team',
   'Q1 Enjoyment','Q2 Theme landed','Q3 In control','Q4 AI confidence','Q5 Clarity','Q6 Do it again',
